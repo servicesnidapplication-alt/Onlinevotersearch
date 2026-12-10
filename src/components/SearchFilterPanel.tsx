@@ -13,7 +13,6 @@ import type { ConstituencyEntry } from '../config/constants';
 import { getCachedDatabaseReportById } from '../services/sqliteEngine';
 import type { ActiveDatabaseInfo, SearchFilters } from '../types/voter';
 import { toBnDigits, toEnDigits } from '../utils/bengali';
-import { ElectionEmblem } from './ElectionEmblem';
 
 interface SearchFilterPanelProps {
   filters: SearchFilters;
@@ -621,9 +620,6 @@ export const SearchFilterPanel = memo(function SearchFilterPanel({
             </button>
           </div>
         </form>
-
-        {/* 10. Bottom Election Commission Ballot Box Emblem */}
-        <ElectionEmblem onTap={onAdminSecretTap} tapProgress={tapProgress} />
       </section>
     </div>
   );

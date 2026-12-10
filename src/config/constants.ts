@@ -1,5 +1,5 @@
-export const SUPABASE_URL = 'https://odkggpxyozeccnfyfkvz.supabase.co';
-export const SUPABASE_ANON_KEY = 'sb_publishable_1ZtpJGiXZjGyHa23XaaoCg_ypyJjUBB';
+export const SUPABASE_URL = 'https://tapdbhokixzvcgribvjw.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_WSOgtjYYWP9TSNpGDN4AbQ_xIc4sGeT';
 
 export const HF_DATASET_BASE =
   'https://huggingface.co/datasets/torikhossainbappy/Voter-DB-Files/resolve/main';

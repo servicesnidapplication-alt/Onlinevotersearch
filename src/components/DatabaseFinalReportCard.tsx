@@ -284,19 +284,19 @@ export const DatabaseFinalReportCard = memo(function DatabaseFinalReportCard({
             </div>
           ) : (
             <>
-              {/* 3 Stacked Real Stat Cards (Total, Male, Female) */}
-              <div className="relative z-10 space-y-2.5">
-                <div className="rounded-2xl bg-[#1E4B3B]/92 text-white px-5 py-4 shadow-xs">
-                  <p className="text-xs text-emerald-100/90 font-medium">সর্বমোট ভোটার সংখ্যা</p>
-                  <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight mt-1 tabular-nums">
+              {/* 3 Horizontal Stat Cards in a Single Line (Total, Male, Female) */}
+              <div className="relative z-10 grid grid-cols-3 gap-2">
+                <div className="rounded-2xl bg-[#1E4B3B]/92 text-white px-3 py-3 shadow-xs flex flex-col justify-between">
+                  <p className="text-[11px] text-emerald-100/90 font-medium">সর্বমোট</p>
+                  <p className="text-lg sm:text-xl font-extrabold tracking-tight mt-1 tabular-nums">
                     {toBnDigits(report.totalVoters.toLocaleString('en-US'))}
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#F0F7FF]/82 border border-[#BAE6FD] px-5 py-4">
-                  <p className="text-xs text-[#0369A1] font-semibold">পুরুষ ভোটার সংখ্যা</p>
+                <div className="rounded-2xl bg-[#F0F7FF]/82 border border-[#BAE6FD] px-3 py-3 flex flex-col justify-between">
+                  <p className="text-[11px] text-[#0369A1] font-semibold">পুরুষ</p>
                   {report.maleVoters !== null ? (
-                    <p className="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight mt-1 tabular-nums">
+                    <p className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-1 tabular-nums">
                       {toBnDigits(report.maleVoters.toLocaleString('en-US'))}
                     </p>
                   ) : (
@@ -304,17 +304,16 @@ export const DatabaseFinalReportCard = memo(function DatabaseFinalReportCard({
                       type="button"
                       disabled={scanningGender || activeDb.sourceType === 'none'}
                       onClick={handleComputeFullGenderReport}
-                      className="mt-2 min-h-[34px] px-3 py-1 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60"
+                      className="mt-1 px-2 py-1 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-[10px] font-semibold disabled:opacity-60"
                     >
-                      {scanningGender && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                      {scanningGender ? 'হিসাব হচ্ছে...' : 'সম্পূর্ণ পুরুষ/মহিলা হিসাব গণনা করুন'}
+                      {scanningGender ? '...' : 'গণনা'}
                     </button>
                   )}
                 </div>
 
-                <div className="rounded-2xl bg-[#FFF1F2]/82 border border-[#FECDD3] px-5 py-4">
-                  <p className="text-xs text-[#BE123C] font-semibold">মহিলা ভোটার সংখ্যা</p>
-                  <p className="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight mt-1 tabular-nums">
+                <div className="rounded-2xl bg-[#FFF1F2]/82 border border-[#FECDD3] px-3 py-3 flex flex-col justify-between">
+                  <p className="text-[11px] text-[#BE123C] font-semibold">মহিলা</p>
+                  <p className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-1 tabular-nums">
                     {report.femaleVoters !== null
                       ? toBnDigits(report.femaleVoters.toLocaleString('en-US'))
                       : '—'}
