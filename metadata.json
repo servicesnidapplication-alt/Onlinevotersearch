@@ -1,0 +1,8 @@
+{
+  "name": "Remix NID-API Voter Search",
+  "description": "High-speed mobile-first Bangladesh Voter Search \u0026 Smart Voter Slip application with HTTP 206 SQLite range querying, local vault fallback, and Supabase device access control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

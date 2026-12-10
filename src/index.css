@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle RGB Network Border (1.5px crisp hairline glow, disabled cleanly in Lite Mode) */
+@keyframes rgb-network-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rgb-border-shell {
+  position: relative;
+  background: linear-gradient(120deg, #2563eb, #06b6d4, #10b981, #8b5cf6, #ec4899, #2563eb);
+  background-size: 260% 260%;
+  animation: rgb-network-shift 8s ease infinite;
+  padding: 1.5px;
+}
+
+.rgb-border-subtle {
+  position: relative;
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.38), rgba(6, 182, 212, 0.35), rgba(16, 185, 129, 0.35), rgba(139, 92, 246, 0.38));
+  background-size: 240% 240%;
+  animation: rgb-network-shift 10s ease infinite;
+  padding: 1px;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Thick White Glass + White-RGB Glowing Edge for Pin Box */
+.rgb-thick-white-shell {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #93c5fd 18%,
+    #ffffff 34%,
+    #6ee7b7 52%,
+    #ffffff 68%,
+    #f9a8d4 84%,
+    #ffffff 100%
+  );
+  background-size: 280% 280%;
+  animation: rgb-network-shift 5s linear infinite;
+  padding: 3.5px;
+  box-shadow:
+    0 0 28px rgba(255, 255, 255, 0.78),
+    0 0 46px rgba(147, 197, 253, 0.45),
+    0 20px 55px rgba(15, 23, 42, 0.35);
+}
+
+.thick-white-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.90));
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -3px 8px rgba(148, 163, 184, 0.18);
+}
+
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-pin-shake {
+  animation: pin-shake 0.34s ease-in-out;
+}
+
+/* Masked numeric PIN input so mobile OS opens a pure number keypad without QWERTY letters */
+.pin-mask-numeric {
+  -webkit-text-security: disc;
+}
+
+@keyframes splash-frame-in {
+  0% {
+    opacity: 0.25;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-splash-frame {
+  animation: splash-frame-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Zero-Hang List Card Containment (no backdrop blur, isolated layout/paint) */
+.voter-card-perf {
+  contain: content;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+/* Pure CSS SQL File Card Icon (IMG_20261210_220952.jpg geometry + zero-lag CSS vars) */
+.sql-doc-card {
+  position: relative;
+  border-radius: 12px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  background: linear-gradient(
+    135deg,
+    var(--sql-base) 0%,
+    var(--sql-base) 54%,
+    var(--sql-deep) 54.4%,
+    var(--sql-deep) 100%
+  );
+  contain: layout paint;
+}
+
+.sql-doc-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--sql-fold);
+  border-bottom-left-radius: 4px;
+  box-shadow: -1.5px 1.5px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* Super Speed Mode (.lite-mode): strips animations, transitions, heavy shadows & backdrop blur for zero-hang speed */
+.lite-mode .rgb-border-shell,
+.lite-mode .rgb-border-subtle,
+.lite-mode .rgb-thick-white-shell {
+  animation: none !important;
+  background: #d1dfdc !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+.lite-mode .glass-surface,
+.lite-mode .thick-white-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+}
+
+.lite-mode [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.lite-mode .ms-search-button-anim::after {
+  display: none !important;
+}
+
+.lite-mode .animate-pulse,
+.lite-mode .animate-splash-frame {
+  animation: none !important;
+}
+
+.lite-mode *,
+.lite-mode *::before,
+.lite-mode *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+/* Windows-Open Portal Intro Animation around the NID Emblem */
+@keyframes nid-win-pane-tl-anim {
+  0% {
+    opacity: 0;
+    transform: translate(26px, 26px) scale(0.45) rotate(-6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-18px, -18px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-56px, -56px) scale(1.18);
+  }
+}
+
+@keyframes nid-win-pane-tr-anim {
+  0% {
+    opacity: 0;
+    transform: translate(-26px, 26px) scale(0.45) rotate(6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(18px, -18px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(56px, -56px) scale(1.18);
+  }
+}
+
+@keyframes nid-win-pane-bl-anim {
+  0% {
+    opacity: 0;
+    transform: translate(26px, -26px) scale(0.45) rotate(6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-18px, 18px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-56px, 56px) scale(1.18);
+  }
+}
+
+@keyframes nid-win-pane-br-anim {
+  0% {
+    opacity: 0;
+    transform: translate(-26px, -26px) scale(0.45) rotate(-6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(18px, 18px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(56px, 56px) scale(1.18);
+  }
+}
+
+@keyframes nid-logo-emerge-anim {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes nid-ring-pulse-anim {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  40% {
+    opacity: 0.75;
+    transform: scale(1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45) rotate(180deg);
+  }
+}
+
+@keyframes nid-intro-fade-out {
+  0%, 85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.nid-intro-keep.nid-intro-overlay {
+  animation: nid-intro-fade-out 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-win-pane-tl {
+  animation: nid-win-pane-tl-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-win-pane-tr {
+  animation: nid-win-pane-tr-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-win-pane-bl {
+  animation: nid-win-pane-bl-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-win-pane-br {
+  animation: nid-win-pane-br-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-logo-emerge {
+  animation: nid-logo-emerge-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.nid-intro-keep .nid-win-ring-outer {
+  animation: nid-ring-pulse-anim 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Top Crimson Notification Ticker (Right-to-Left RTL Marquee, immune to .lite-mode) */
+@keyframes nid-notice-marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.nid-notice-marquee-keep {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  will-change: transform;
+  animation: nid-notice-marquee-rtl 22s linear infinite !important;
+}
+
+.nid-notice-bar:hover .nid-notice-marquee-keep {
+  animation-play-state: paused !important;
+}
+
+/* Desktop / Laptop Only Portal Shell (ensures no mobile/Android narrow layout) */
+.desktop-portal-shell {
+  min-width: 1024px;
+}
+
+/* Split-Screen Independent Scroll Containment (Zero Jitter & Low-RAM Friendly) */
+.split-pane-scroll {
+  contain: layout style;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+.split-pane-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.split-pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.split-pane-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.split-pane-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(71, 85, 105, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgb-border-shell,
+  .rgb-border-subtle {
+    animation: none;
+  }
+}
+
+@keyframes ms-search-beam {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-15deg);
+  }
+}
+
+.ms-search-button-anim {
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-search-button-anim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.ms-search-button-anim:active::after {
+  animation: ms-search-beam 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Print Styles for Smart Voter Slip */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #voter-slip-printable,
+  #voter-slip-printable * {
+    visibility: visible !important;
+  }
+  #voter-slip-printable {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+}
